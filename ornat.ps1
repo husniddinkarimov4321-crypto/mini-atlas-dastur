@@ -15,6 +15,7 @@ Invoke-WebRequest $m.url -OutFile $f -UseBasicParsing
 $h = (Get-FileHash $f -Algorithm SHA256).Hash.ToLower()
 if ($h -ne $m.sha256.ToLower()) { Remove-Item $f; throw "Fayl buzilgan (sha256 mos emas). Qayta urinib ko'ring." }
 Write-Host "O'rnatilmoqda..."
-Start-Process $f -ArgumentList '/P','/R' -Wait
+$p = Start-Process $f -ArgumentList '/P','/R' -PassThru
+$p.WaitForExit()  # faqat o'rnatgichni kutadi (-Wait qayta ochilgan dasturni ham kutib qolardi)
 Remove-Item $f -ErrorAction SilentlyContinue
 Write-Host "Tayyor! Ish stolida 'Mini Atlas' yorlig'i bor." -ForegroundColor Green
